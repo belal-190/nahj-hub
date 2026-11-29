@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>انضم لاختبار تطبيق نَهج — خطوات التحميل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFE7;
+      --text: #1B2621;
+      --text-sec: #5A6560;
+      --primary: #1B7F5C;
+      --primary-hover: #156649;
+      --primary-fg: #FFFFFF;
+      --primary-soft: rgba(27, 127, 92, 0.10);
+      --gold: #C9962B;
+      --gold-soft: rgba(201, 150, 43, 0.13);
+      --border: #E8E2D5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F1412;
+        --surface: #171E1B;
+        --surface-alt: #1E2723;
+        --text: #F0EAE0;
+        --text-sec: #A5B0AA;
+        --primary: #42C899;
+        --primary-hover: #35B085;
+        --primary-fg: #0F1412;
+        --primary-soft: rgba(66, 200, 153, 0.14);
+        --gold: #E5B94E;
+        --gold-soft: rgba(229, 185, 78, 0.14);
+        --border: #27312C;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .star-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      color: var(--gold);
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .logo-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: #1B7F5C;
+      color: #FAF8F4;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 auto 14px;
+      border: 2px solid rgba(201, 150, 43, 0.35);
+    }
+
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      font-size: 13.5px;
+      color: var(--text-sec);
+      line-height: 1.75;
+    }
+
+    .pill-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .step-card.done { border-color: var(--primary); }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .step-left { display: flex; align-items: center; gap: 12px; }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-card.done .step-num {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .step-title { font-size: 15.5px; font-weight: 800; }
+    .step-desc { font-size: 13px; color: var(--text-sec); line-height: 1.7; }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 46px;
+      border-radius: 13px;
+      border: none;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .cta-btn:hover { background: var(--primary-hover); }
+
+    .cta-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .cta-secondary:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    .check-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-sec);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-card.done .check-btn {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .tip-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 12.5px;
+      color: var(--text-sec);
+      line-height: 1.8;
+    }
+
+    .tip-box strong { color: var(--text); }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sec);
+      padding-top: 6px;
+    }
+
+    .footer a { color: var(--primary); text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <svg class="star-bg" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="st" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M24 6 L28.5 19.5 L42 24 L28.5 28.5 L24 42 L19.5 28.5 L6 24 L19.5 19.5 Z" fill="none" stroke="currentColor" stroke-width="0.9"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="180" fill="url(#st)"/>
+      </svg>
+      <div class="hero-inner">
+        <div class="logo-badge">نهج</div>
+        <h1>انضم للاختبار التجريبي لتطبيق «نهج»</h1>
+        <p>تطبيق هادئ لمواقيت الصلاة بدون نت، القرآن الكريم، أذكار حصن المسلم، ومتتبع الختمة. اتبع الـ 3 خطوات البسيطة بالترتيب لتحميل النسخة التجريبية في أقل من دقيقة.</p>
+        <div class="pill-note">
+          <i data-lucide="shield-check" width="14" height="14" stroke-width="2"></i>
+          نسخة رسمية عبر Google Play
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 1 -->
+    <article class="step-card" id="card1">
+      <div class="step-head">
+        <div class="step-left">
+          <div class="step-num">1</div>
+          <div class="step-title">الانضمام لمجموعة المختبرين (Google Group)</div>
+        </div>
+        <button type="button" class="check-btn" data-done="1">تم</button>
+      </div>
+      <p class="step-desc">اضغط على الزر بالأسفل، ثم اضغط على <strong>«الانضمام إلى المجموعة / Join group»</strong> بحساب Gmail الموجود على متجر Google Play في موبايلك، وبعدها ارجع لهذه الصفحة.</p>
+      <a class="cta-btn" id="groupLink" href="https://groups.google.com/g/nahj-testers" target="_blank" rel="noopener noreferrer">
+        <i data-lucide="users" width="17" height="17" stroke-width="1.8"></i>
+        افتح مجموعة Google Group للانضمام
+      </a>
+    </article>
+
+    <!-- Step 2 -->
+    <article class="step-card" id="card2">
+      <div class="step-head">
+        <div class="step-left">
+          <div class="step-num">2</div>
+          <div class="step-title">تفعيل عضويتك كمختبِر على Google Play</div>
+        </div>
+        <button type="button" class="check-btn" data-done="2">تم</button>
+      </div>
+      <p class="step-desc">بعد الانضمام للمجموعة، اضغط على الزر بالأسفل ثم اضغط على <strong>«أن تصبح مختبِراً / Become a tester»</strong> لتفعيل صلاحية التحميل.</p>
+      <a class="cta-btn" id="optInLink" href="https://play.google.com/apps/testing/com.belal.nahj" target="_blank" rel="noopener noreferrer">
+        <i data-lucide="check-circle-2" width="17" height="17" stroke-width="1.8"></i>
+        الموافقة والانضمام للاختبار
+      </a>
+    </article>
+
+    <!-- Step 3 -->
+    <article class="step-card" id="card3">
+      <div class="step-head">
+        <div class="step-left">
+          <div class="step-num">3</div>
+          <div class="step-title">تحميل تطبيق «نهج» من متجر Google Play</div>
+        </div>
+        <button type="button" class="check-btn" data-done="3">تم</button>
+      </div>
+      <p class="step-desc">الآن حمّل التطبيق مباشرة من Google Play، ويُرجى إبقاء التطبيق مثبّتاً وفتحه من حين لآخر لمدة <strong>14 يوماً</strong> لمساعدتنا في إتمام مرحلة الاختبار الرسمي.</p>
+      <a class="cta-btn cta-secondary" id="playLink" href="https://play.google.com/store/apps/details?id=com.belal.nahj" target="_blank" rel="noopener noreferrer">
+        <i data-lucide="download" width="17" height="17" stroke-width="1.8"></i>
+        تحميل تطبيق نهج من Google Play
+      </a>
+    </article>
+
+    <section class="tip-box">
+      <strong>ملاحظة مهمة لو ظهر «التطبيق غير متاح»:</strong>
+      تأكد إنك مسجّل دخول في الخطوة 1 والخطوة 2 <strong>بنفس حساب Gmail</strong> المفتوح حالياً في تطبيق Google Play على موبايلك.
+    </section>
+
+    <footer class="footer">
+      للملاحظات أو الدعم الفني: <a href="mailto:nahj.support@gmail.com">nahj.support@gmail.com</a>
+    </footer>
+  </main>
+
+  <script>
+    // ========================================================
+    // عدّل فقط رابط مجموعة جوجل هنا بعد ما تنشئها على groups.google.com
+    // ========================================================
+    const GOOGLE_GROUP_URL = 'https://groups.google.com/g/nahj-testers';
+    const PLAY_OPT_IN_URL = 'https://play.google.com/apps/testing/com.belal.nahj';
+    const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.belal.nahj';
+
+    document.getElementById('groupLink').href = GOOGLE_GROUP_URL;
+    document.getElementById('optInLink').href = PLAY_OPT_IN_URL;
+    document.getElementById('playLink').href = PLAY_STORE_URL;
+
+    const doneState = { 1: false, 2: false, 3: false };
+
+    function renderDone() {
+      [1, 2, 3].forEach(n => {
+        const card = document.getElementById('card' + n);
+        card.classList.toggle('done', !!doneState[n]);
+      });
+    }
+
+    document.querySelectorAll('[data-done]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const n = Number(btn.dataset.done);
+        doneState[n] = !doneState[n];
+        renderDone();
+      });
+    });
+
+    ['groupLink', 'optInLink', 'playLink'].forEach((id, idx) => {
+      document.getElementById(id).addEventListener('click', () => {
+        doneState[idx + 1] = true;
+        renderDone();
+      });
+    });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
