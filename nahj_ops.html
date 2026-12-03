@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAHJ OPS // مركز قيادة تطبيق نَهج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #060B09;
+      --bg-grid: rgba(66, 200, 153, 0.045);
+      --surface: #0C1411;
+      --surface-2: #121E19;
+      --surface-alt: #16241F;
+      --text: #EEF5F1;
+      --text-sec: #8EA69B;
+      --primary: #42C899;
+      --primary-hover: #33B386;
+      --primary-fg: #06110D;
+      --primary-soft: rgba(66, 200, 153, 0.12);
+      --gold: #E5B94E;
+      --gold-soft: rgba(229, 185, 78, 0.13);
+      --danger: #E86A5E;
+      --danger-soft: rgba(232, 106, 94, 0.13);
+      --border: #1E3028;
+      --border-strong: rgba(66, 200, 153, 0.35);
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #F5F3EE;
+      --bg-grid: rgba(27, 127, 92, 0.045);
+      --surface: #FFFFFF;
+      --surface-2: #FAF8F4;
+      --surface-alt: #EFECE4;
+      --text: #16231D;
+      --text-sec: #566860;
+      --primary: #1B7F5C;
+      --primary-hover: #146649;
+      --primary-fg: #FFFFFF;
+      --primary-soft: rgba(27, 127, 92, 0.10);
+      --gold: #B9861F;
+      --gold-soft: rgba(185, 134, 31, 0.12);
+      --danger: #B9382C;
+      --danger-soft: rgba(185, 56, 44, 0.10);
+      --border: #DFD9CC;
+      --border-strong: rgba(27, 127, 92, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Subtle animated top cyber beam */
+    .scan-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary), var(--gold), var(--primary), transparent);
+      background-size: 200% 100%;
+      animation: beamSlide 5s linear infinite;
+      z-index: 200;
+    }
+
+    @keyframes beamSlide {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    @keyframes barDance {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top Command Ribbon */
+    .cmd-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+    }
+
+    .cmd-topbar-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-hex {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1B7F5C, #0E4D37);
+      border: 1px solid var(--gold);
+      color: #FAF8F4;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--border-strong);
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub { font-size: 11.5px; color: var(--text-sec); }
+
+    /* Animated Live Dhikr Ticker in Topbar */
+    .dhikr-ticker-wrap {
+      flex: 1;
+      min-width: 240px;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dhikr-ticker-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      animation: fadeSlide 0.4s ease;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    /* 3-Column Command Center Shell (Right Dhikr Rail + Center Workspace + Left Cyber Telemetry Rail) */
+    .shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 18px 18px 48px;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr) 264px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1240px) {
+      .shell {
+        grid-template-columns: 230px minmax(0, 1fr);
+      }
+      .rail-left {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .shell {
+        grid-template-columns: 1fr;
+        padding: 12px 12px 36px;
+      }
+      .rail-right {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+    }
+
+    .rail {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 76px;
+    }
+
+    @media (max-width: 860px) {
+      .rail { position: static; }
+    }
+
+    .rail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sec);
+    }
+
+    .rail-head-code {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--primary);
+    }
+
+    /* Interactive Salawat Counter Card (Right Rail) */
+    .salawat-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, var(--primary-soft), var(--gold-soft));
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+
+    .salawat-btn:hover { border-color: var(--gold); }
+    .salawat-btn:active { transform: scale(0.97); }
+
+    .salawat-main { font-size: 15px; font-weight: 700; color: var(--gold); }
+    .salawat-sub { font-size: 11.5px; color: var(--text-sec); margin-top: 3px; }
+    .salawat-num {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 6px;
+    }
+
+    .dhikr-feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dhikr-chip {
+      font-size: 12px;
+      line-height: 1.65;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .dhikr-chip.highlight {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    /* Live Clock & Signal Bars */
+    .clock-readout {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .date-readout {
+      font-size: 11.5px;
+      color: var(--text-sec);
+      text-align: center;
+      margin-top: 3px;
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      height: 22px;
+      margin-top: 10px;
+    }
+
+    .wave-bars span {
+      width: 4px;
+      height: 100%;
+      border-radius: 3px;
+      background: var(--primary);
+      transform-origin: bottom;
+      animation: barDance 1.2s ease-in-out infinite;
+    }
+
+    .wave-bars span:nth-child(2) { animation-delay: 0.15s; background: var(--gold); }
+    .wave-bars span:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bars span:nth-child(4) { animation-delay: 0.45s; background: var(--gold); }
+    .wave-bars span:nth-child(5) { animation-delay: 0.6s; }
+    .wave-bars span:nth-child(6) { animation-delay: 0.75s; }
+
+    /* Terminal Console (Left Rail) */
+    .terminal-box {
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.65;
+      direction: ltr;
+      text-align: left;
+      background: #040806;
+      color: #76DFB8;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      height: 210px;
+      overflow-y: auto;
+    }
+
+    [data-theme="light"] .terminal-box {
+      background: #121D18;
+      color: #8BE5C3;
+    }
+
+    .term-line { margin-bottom: 4px; word-break: break-word; }
+    .term-ts { color: #6B8278; margin-right: 5px; }
+    .term-ok { color: #42C899; }
+    .term-warn { color: #E5B94E; }
+    .term-err { color: #E86A5E; }
+
+    .feed-status-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      direction: ltr;
+    }
+
+    .feed-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    /* Center Workspace & 7 Command Tiles */
+    .center-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 1100px) {
+      .nav-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 580px) {
+      .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .nav-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: right;
+      min-height: 96px;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+
+    .nav-tile:hover { border-color: var(--primary); transform: translateY(-1px); }
+
+    .nav-tile.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-tile-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-tile.active .nav-icon {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .new-chip {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(229, 185, 78, 0.35);
+    }
+
+    .tile-count {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .nav-tile.active .tile-count { color: var(--primary); }
+
+    .tile-unit {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-sec);
+      margin-right: 4px;
+    }
+
+    /* Main Content Panels */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .page-title { font-size: 20px; font-weight: 700; line-height: 1.3; }
+    .page-sub { font-size: 12.5px; color: var(--text-sec); margin-top: 2px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn:hover { border-color: var(--primary); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(229, 185, 78, 0.45);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .btn-sm { min-height: 34px; padding: 0 11px; font-size: 11.5px; border-radius: 9px; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover { border-color: var(--primary); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .full-col { grid-column: 1 / -1; }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sec);
+      margin-bottom: 5px;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--primary); }
+    .textarea { min-height: 80px; resize: vertical; line-height: 1.7; }
+
+    .checkbox-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .item-list {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .item-row:last-child { border-bottom: none; }
+
+    .item-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+    .badge-muted { background: var(--surface-alt); color: var(--text-sec); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .item-title { font-size: 14px; font-weight: 700; line-height: 1.45; }
+    .item-desc { font-size: 12px; color: var(--text-sec); margin-top: 3px; line-height: 1.6; }
+
+    .segmented { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+
+    .seg-pill {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sec);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-pill.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* Covenant Mobile Card Live Preview */
+    .covenant-preview {
+      background: var(--surface-2);
+      border: 1px solid rgba(229, 185, 78, 0.45);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hadith-text {
+      font-family: 'Amiri Quran', 'IBM Plex Sans Arabic', serif;
+      font-size: 18px;
+      line-height: 2;
+      color: var(--text);
+      margin: 8px 0 4px;
+    }
+
+    .notif-preview {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .notif-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .json-preview {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      background: #040806;
+      color: #8DE8C5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 260px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    .status-log {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .status-line {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: #0D1A15;
+      color: #EEF5F1;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      display: none;
+      z-index: 120;
+    }
+
+    .toast.show { display: block; animation: fadeSlide 0.2s ease; }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 9, 7, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 110;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="scan-bar" aria-hidden="true"></div>
+
+  <!-- Top Command Header -->
+  <header class="cmd-topbar">
+    <div class="cmd-topbar-inner">
+      <div class="brand-cluster">
+        <div class="brand-hex">نَهج</div>
+        <div>
+          <div class="brand-title">
+            <span>مركز قيادة نَهج</span>
+            <span class="brand-tag">NAHJ-OPS v3.0</span>
+          </div>
+          <div class="brand-sub">إدارة ملفات Hub الستة • مزامنة فورية مع GitHub Pages</div>
+        </div>
+      </div>
+
+      <div class="dhikr-ticker-wrap" aria-live="polite">
+        <i data-lucide="sparkles" width="15" height="15" stroke-width="1.8" style="color:var(--gold);flex-shrink:0;"></i>
+        <div class="dhikr-ticker-text" id="topDhikrTicker">اللهم صلِّ وسلِّم على نبينا محمد ﷺ</div>
+        <span class="live-pill"><span class="live-dot"></span>ONLINE</span>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm btn-gold" id="quickPullBtn" title="سحب الملفات الحية من GitHub">
+          <i data-lucide="cloud-download" width="15" height="15" stroke-width="1.8"></i>
+          <span>سحب من GitHub</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-primary" id="quickPublishBtn" title="نشر كل الملفات">
+          <i data-lucide="upload-cloud" width="15" height="15" stroke-width="1.8"></i>
+          <span>نشر الكل (6)</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="تبديل المظهر">
+          <i data-lucide="sun" width="17" height="17" stroke-width="1.8"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3-Column Command Layout -->
+  <div class="shell">
+    <!-- RIGHT RAIL: Live Dhikr, Salawat Counter & Clock -->
+    <aside class="rail rail-right">
+      <div class="rail-card">
+        <div class="rail-head">
+          <span>توقيت العمليات</span>
+          <span class="rail-head-code">LIVE CLOCK</span>
+        </div>
+        <div class="clock-readout" id="liveClock">--:--:--</div>
+        <div class="date-readout" id="liveDate">...</div>
+        <div class="wave-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="rail-card">
+        <div class="rail-head">
+          <span>ورد التسبيح أثناء العمل</span>
+          <span class="rail-head-code">DHIKR</span>
+        </div>
+        <button type="button" class="salawat-btn" id="salawatBtn">
+          <div class="salawat-main">صلِّ على النبي ﷺ</div>
+          <div class="salawat-sub">اضغط للعدّ أثناء إدارة التطبيق</div>
+          <div class="salawat-num" id="salawatCount">0</div>
+        </button>
+        <div class="dhikr-feed-list" style="margin-top:10px;">
+          <div class="dhikr-chip highlight">سبحان الله وبحمده، سبحان الله العظيم</div>
+          <div class="dhikr-chip">أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه</div>
+          <div class="dhikr-chip">لا حول ولا قوة إلا بالله العلي العظيم</div>
+          <div class="dhikr-chip">ربِّ اشرح لي صدري ويسّر لي أمري</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER: 7 Command Tiles + Active Editor -->
+    <main class="center-col">
+      <nav class="nav-grid" aria-label="أقسام مركز القيادة">
+        <button type="button" class="nav-tile active" data-section="covenants">
+          <div class="nav-tile-top">
+            <span class="nav-icon"><i data-lucide="shield-check" width="17" height="17" stroke-width="1.8"></i></span>
+            <span class="new-chip">جديد</span>
+          </div>
+          <div>عهود الطاعة</div>
+          <div><span class="tile-count" id="countCovenants">0</span><span class="tile-unit">عهد</span></div>
+        </button>
+
+        <button type="button" class="nav-tile" data-section="events">
+          <div class="nav-tile-top">
+            <span class="nav-icon"><i data-lucide="image" width="17" height="17" stroke-width="1.8"></i></span>
+          </div>
+          <div>الفعاليات</div>
+          <div><span class="tile-count" id="countEvents">0</span><span class="tile-unit">فعالية</span></div>
+        </button>
+
+        <button type="button" class="nav-tile" data-section="stories">
+          <div class="nav-tile-top">
+            <span class="nav-icon"><i data-lucide="circle-dashed" width="17" height="17" stroke-width="1.8"></i></span>
+          </div>
+          <div>الحالات الـ 4</div>
+          <div><span class="tile-count" id="countStories">0</span><span class="tile-unit">حالة</span></div>
+        </button>
+
+        <button type="button" class="nav-tile" data-section="ramadan">
+          <div class="nav-tile-top">
+            <span class="nav-icon"><i data-lucide="moon-star" width="17" height="17" stroke-width="1.8"></i></span>
+          </div>
+          <div>الهلال والمواسم</div>
+          <div><span class="tile-count" id="countMilestones">4</span><span class="tile-unit">موسم</span></div>
+        </button>
+
+        <button type="button" class="nav-tile" data-section="quiz">
+          <div class="nav-tile-top">
+            <span class="nav-icon"><i data-lucide="help-circle" width="17" height="17" stroke-width="1.8"></i></span>
+          </div>
+          <div>الأسئلة الدينية</div>
+          <div><span class="tile-count" id="countQuiz">0</span><span class="tile-unit">سؤال</span></div>
+        </button>
+
+        <button type="button" class="nav-tile" data-section="notifications">
+          <div class="nav-tile-top">
+            <span class="nav-icon"><i data-lucide="bell-ring" width="17" height="17" stroke-width="1.8"></i></span>
+          </div>
+          <div>الإشعارات</div>
+          <div><span class="tile-count" id="countNotifs">0</span><span class="tile-unit">رسالة</span></div>
+        </button>
+
+        <button type="button" class="nav-tile" data-section="publish">
+          <div class="nav-tile-top">
+            <span class="nav-icon"><i data-lucide="terminal" width="17" height="17" stroke-width="1.8"></i></span>
+          </div>
+          <div>النشر (GitHub)</div>
+          <div><span class="tile-count">6</span><span class="tile-unit">ملفات</span></div>
+        </button>
+      </nav>
+
+      <div id="mainArea"></div>
+    </main>
+
+    <!-- LEFT RAIL: Cyber Ops Telemetry & Terminal Console -->
+    <aside class="rail rail-left">
+      <div class="rail-card">
+        <div class="rail-head">
+          <span>حالة ملفات الـ Hub</span>
+          <span class="rail-head-code">6 FEEDS</span>
+        </div>
+        <div class="feed-status-list" id="feedStatusList"></div>
+      </div>
+
+      <div class="rail-card">
+        <div class="rail-head">
+          <span>سجل العمليات الحي</span>
+          <span class="rail-head-code">CONSOLE</span>
+        </div>
+        <div class="terminal-box" id="terminalBox"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-bg" id="confirmModal">
+    <div class="modal-box">
+      <div style="font-size:15.5px;font-weight:700;margin-bottom:8px;">تأكيد الحذف</div>
+      <div style="font-size:13px;color:var(--text-sec);margin-bottom:16px;" id="confirmText">هل أنت متأكد من حذف هذا العنصر؟</div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-sm" id="cancelConfirmBtn">إلغاء</button>
+        <button type="button" class="btn btn-sm btn-danger" id="okConfirmBtn">حذف نهائي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON Inspector Modal -->
+  <div class="modal-bg" id="jsonModal">
+    <div class="modal-box" style="max-width:620px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <strong id="jsonModalTitle" dir="ltr" style="font-family:var(--mono);color:var(--primary);">covenants.json</strong>
+        <button type="button" class="btn btn-sm" id="closeJsonModalBtn">إغلاق</button>
+      </div>
+      <pre class="json-preview" id="jsonModalBody"></pre>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:12px;">
+        <button type="button" class="btn btn-sm btn-primary" id="copyJsonModalBtn">نسخ JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+    const STORAGE_KEY = 'nahj_admin_state_v2';
+    const GH_KEY = 'nahj_admin_github_v1';
+    const SALAWAT_KEY = 'nahj_admin_salawat_v1';
+
+    const ALL_FILES = [
+      'events.json',
+      'stories.json',
+      'ramadan_config.json',
+      'quiz.json',
+      'notifications.json',
+      'covenants.json'
+    ];
+
+    const ICON_OPTIONS = [
+      { value: 'shieldCheck', label: 'درع الالتزام (shieldCheck)' },
+      { value: 'award', label: 'وسام الأجر (award)' },
+      { value: 'sun', label: 'شمس / النهار (sun)' },
+      { value: 'moon', label: 'هلال / الليل (moon)' },
+      { value: 'bookOpen', label: 'قرآن / قراءة (bookOpen)' },
+      { value: 'heart', label: 'قلب / رحمة (heart)' },
+      { value: 'sparkles', label: 'ذكر / تسبيح (sparkles)' },
+      { value: 'compass', label: 'مسار / نهج (compass)' },
+      { value: 'clock', label: 'مواقيت (clock)' },
+      { value: 'checkCircle2', label: 'إتمام (checkCircle2)' }
+    ];
+
+    const TRACKER_LABELS = {
+      daily_check: 'تحقّق يومي بسيط (تم اليوم)',
+      daily_counter: 'عدّاد يومي بالضغط (مثل 100 مرة)',
+      five_prayers: 'متابعة الصلوات الخمس يومياً',
+      forty_days: 'أربعون يوماً متتالية (5 صلوات)'
+    };
+
+    const ROTATING_DHIKR = [
+      'اللهم صلِّ وسلِّم وبارك على نبينا محمد ﷺ',
+      'سبحان الله وبحمده، سبحان الله العظيم',
+      'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',
+      'أستغفر الله العظيم وأتوب إليه',
+      'اللهم أعنّي على ذكرك وشكرك وحسن عبادتك',
+      'حسبنا الله ونعم الوكيل — توكلت على الحي الذي لا يموت'
+    ];
+
+    const defaultData = {
+      events: [],
+      covenants: [
+        {
+          id: 'covenant_duha_2',
+          active: true,
+          order: 10,
+          rewardBadge: 'صدقة عن كل مفصل في جسدك',
+          title: 'ركعتا الضحى يومياً',
+          hadith: 'يصبح على كل سُلامى من أحدكم صدقة... ويجزئ من ذلك ركعتان يركعهما من الضحى',
+          source: 'رواه مسلم (720)',
+          whatYouWillDo: [
+            'صلِّ ركعتين في وقت الضحى (بعد الشروق بربع ساعة وحتى قبيل الظهر)',
+            'سجّل إتمامها يومياً داخل العهد لتحافظ على استمراريتك'
+          ],
+          howNahjHelps: [
+            'متابعة يومية سريعة بضغطة واحدة داخل تطبيق نَهج',
+            'توثيق أيام التزامك في سجل العهود المكتملة'
+          ],
+          trackerType: 'daily_check',
+          targetCount: 1,
+          durationDays: 30,
+          icon: 'sun'
+        }
+      ],
+      stories: {
+        version: 1,
+        hadith: [
+          { id: 'h-1', text: 'أدخل هنا نص الحديث الصحيح الموثق مع الراوي والكتاب...', source: 'صحيح البخاري' }
+        ],
+        dua: [
+          { id: 'd-1', text: 'أدخل هنا نص الدعاء الموثق من حصن المسلم...', source: 'حصن المسلم' }
+        ],
+        quran: [
+          { id: 'q-1', text: 'أدخل هنا نص الآية الكريمة من مصدر تنزيل الموثق...', source: 'سورة الشرح' }
+        ],
+        adhkar: [
+          { id: 'a-1', text: 'أدخل هنا الذكر الموثق ليظهر في حالات الشاشة الرئيسية...', source: 'أذكار اليوم' }
+        ]
+      },
+      ramadanConfig: {
+        hijriOffsetDays: 0,
+        activeTarget: 'auto',
+        note: 'العدّاد يعرض تلقائياً الأقرب من: رمضان ← عيد الفطر ← عيد الأضحى',
+        milestones: [
+          { key: 'ramadan_start', name: 'شهر رمضان المبارك', date: '2027-02-08' },
+          { key: 'eid_fitr', name: 'عيد الفطر المبارك', date: '2027-03-10' },
+          { key: 'eid_adha', name: 'عيد الأضحى المبارك', date: '2027-05-17' },
+          { key: 'next_ramadan', name: 'رمضان القادم 1449 هـ', date: '2028-01-28' }
+        ]
+      },
+      quiz: [
+        {
+          id: 'qz-001',
+          question: 'ليلة القدر خير من كم شهراً كما ورد في سورة القدر؟',
+          choices: ['ألف شهر', 'مائة شهر', 'عشرة أشهر'],
+          correctIndex: 0,
+          source: 'سورة القدر — الآية 3'
+        },
+        {
+          id: 'qz-002',
+          question: 'ما عدد سور القرآن الكريم؟',
+          choices: ['112 سورة', '114 سورة', '116 سورة'],
+          correctIndex: 1,
+          source: 'المصحف الشريف'
+        }
+      ],
+      notifications: {
+        version: 1,
+        enabledByDefault: true,
+        defaultIntervalMinutes: 120,
+        messages: [
+          { id: 'n-1', title: 'نَهج — تذكير بالذكر', body: 'صلِّ على النبي محمد ﷺ' },
+          { id: 'n-2', title: 'نَهج — استغفار', body: 'أستغفر الله العظيم وأتوب إليه' },
+          { id: 'n-3', title: 'نَهج — ذكر خفيف', body: 'سبحان الله وبحمده، سبحان الله العظيم' }
+        ]
+      }
+    };
+
+    let appData = JSON.parse(JSON.stringify(defaultData));
+    let ghConfig = { owner: 'belal-190', repo: 'nahj-hub', branch: 'main', token: '' };
+    let currentSection = 'covenants';
+    let activeStoryCat = 'hadith';
+    let currentTheme = 'dark';
+    let pendingConfirmFn = null;
+    let publishLogs = [];
+    let salawatCount = 0;
+    let terminalLogs = [];
+    let dhikrIndex = 0;
+
+    // Safe localStorage load (preserves v2 state!)
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        appData = {
+          ...defaultData,
+          ...parsed,
+          covenants: Array.isArray(parsed.covenants) ? parsed.covenants : defaultData.covenants
+        };
+      }
+      const savedGh = localStorage.getItem(GH_KEY);
+      if (savedGh) ghConfig = { ...ghConfig, ...JSON.parse(savedGh) };
+      const savedSal = localStorage.getItem(SALAWAT_KEY);
+      if (savedSal) salawatCount = Number(savedSal) || 0;
+    } catch (_) {}
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function addLog(msg, level = 'ok') {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      terminalLogs.unshift({ ts, msg, level });
+      if (terminalLogs.length > 40) terminalLogs.pop();
+      renderTerminal();
+    }
+
+    function renderTerminal() {
+      const box = document.getElementById('terminalBox');
+      if (!box) return;
+      box.innerHTML = terminalLogs.map(l => `
+        <div class="term-line">
+          <span class="term-ts">[${l.ts}]</span>
+          <span class="term-${l.level}">${esc(l.msg)}</span>
+        </div>
+      `).join('');
+    }
+
+    function saveAll() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        localStorage.setItem(GH_KEY, JSON.stringify(ghConfig));
+        localStorage.setItem(SALAWAT_KEY, String(salawatCount));
+      } catch (_) {}
+      updateBadges();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastEl');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function askConfirm(text, onOk) {
+      document.getElementById('confirmText').textContent = text;
+      pendingConfirmFn = onOk;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    function openJsonModal(fileName) {
+      const content = JSON.stringify(buildPayload(fileName), null, 2);
+      document.getElementById('jsonModalTitle').textContent = fileName;
+      document.getElementById('jsonModalBody').textContent = content;
+      document.getElementById('jsonModal').classList.add('open');
+      addLog(`INSPECT ${fileName} (${content.length} bytes)`, 'ok');
+    }
+
+    function updateBadges() {
+      document.getElementById('countCovenants').textContent = appData.covenants.length;
+      document.getElementById('countEvents').textContent = appData.events.length;
+      const sc = ['hadith', 'dua', 'quran', 'adhkar'].reduce((a, k) => a + (appData.stories[k]?.length || 0), 0);
+      document.getElementById('countStories').textContent = sc;
+      document.getElementById('countMilestones').textContent = appData.ramadanConfig.milestones.length;
+      document.getElementById('countQuiz').textContent = appData.quiz.length;
+      document.getElementById('countNotifs').textContent = appData.notifications.messages.length;
+      document.getElementById('salawatCount').textContent = salawatCount;
+
+      const feedList = document.getElementById('feedStatusList');
+      if (feedList) {
+        const counts = {
+          'covenants.json': `${appData.covenants.filter(c => c.active !== false).length} active`,
+          'events.json': `${appData.events.length} items`,
+          'stories.json': `${sc} items`,
+          'ramadan_config.json': `${appData.ramadanConfig.milestones.length} dates`,
+          'quiz.json': `${appData.quiz.length} Qs`,
+          'notifications.json': `${appData.notifications.messages.length} msgs`
+        };
+        feedList.innerHTML = ALL_FILES.map(f => `
+          <div class="feed-status-row">
+            <span>${f}</span>
+            <span style="color:var(--primary);">${counts[f]}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // 100% LOCKED JSON PAYLOAD BUILDER (Matches Flutter Models Exactly)
+    function buildPayload(fileName) {
+      const now = new Date().toISOString();
+      if (fileName === 'events.json') return { updatedAt: now, events: appData.events };
+      if (fileName === 'stories.json') return { ...appData.stories, updatedAt: now };
+      if (fileName === 'ramadan_config.json') return { ...appData.ramadanConfig, updatedAt: now };
+      if (fileName === 'quiz.json') return { version: 1, updatedAt: now, questions: appData.quiz };
+      if (fileName === 'notifications.json') return { ...appData.notifications, updatedAt: now };
+      if (fileName === 'covenants.json') {
+        return {
+          version: 1,
+          updatedAt: now,
+          covenants: appData.covenants.map((c, idx) => ({
+            id: c.id,
+            active: c.active !== false,
+            order: Number(c.order) || (idx + 10),
+            rewardBadge: c.rewardBadge,
+            title: c.title,
+            hadith: c.hadith,
+            source: c.source,
+            whatYouWillDo: Array.isArray(c.whatYouWillDo) ? c.whatYouWillDo : [],
+            howNahjHelps: Array.isArray(c.howNahjHelps) ? c.howNahjHelps : [],
+            trackerType: c.trackerType || 'daily_check',
+            targetCount: Number(c.targetCount) || 1,
+            durationDays: Number(c.durationDays) || 0,
+            icon: c.icon || 'shieldCheck'
+          }))
+        };
+      }
+      return {};
+    }
+
+    function downloadJson(fileName) {
+      const content = JSON.stringify(buildPayload(fileName), null, 2);
+      const blob = new Blob([content], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+      addLog(`DOWNLOAD ${fileName} -> OK`, 'ok');
+      showToast(`تم تحميل ${fileName}`);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('تم النسخ بنجاح')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('تم النسخ بنجاح');
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    async function pullAllFromGitHub() {
+      const owner = (ghConfig.owner || 'belal-190').trim();
+      const repo = (ghConfig.repo || 'nahj-hub').trim();
+      const base = `https://${owner}.github.io/${repo}/`;
+      addLog(`PULL START -> ${base}`, 'warn');
+      let loaded = 0;
+
+      for (const f of ALL_FILES) {
+        try {
+          const res = await fetch(`${base}${f}?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) {
+            addLog(`GET ${f} -> HTTP ${res.status}`, 'warn');
+            continue;
+          }
+          const data = await res.json();
+          if (f === 'events.json' && Array.isArray(data.events)) appData.events = data.events;
+          if (f === 'stories.json' && data.hadith) appData.stories = { ...appData.stories, ...data };
+          if (f === 'ramadan_config.json' && Array.isArray(data.milestones)) appData.ramadanConfig = { ...appData.ramadanConfig, ...data };
+          if (f === 'quiz.json' && Array.isArray(data.questions)) appData.quiz = data.questions;
+          if (f === 'notifications.json' && Array.isArray(data.messages)) appData.notifications = { ...appData.notifications, ...data };
+          if (f === 'covenants.json' && Array.isArray(data.covenants)) appData.covenants = data.covenants;
+          loaded++;
+          addLog(`GET ${f} -> SYNCED`, 'ok');
+        } catch (e) {
+          addLog(`GET ${f} -> FAILED`, 'err');
+        }
+      }
+      saveAll();
+      render();
+      showToast(loaded > 0 ? `تم سحب ${loaded} ملفات حية من GitHub` : 'تعذّر سحب الملفات — تحقق من الاتصال');
+    }
+
+    async function publishAllToGitHub() {
+      const owner = ghConfig.owner.trim();
+      const repo = ghConfig.repo.trim();
+      const branch = ghConfig.branch.trim() || 'main';
+      const token = ghConfig.token.trim();
+
+      if (!owner || !repo || !token) {
+        currentSection = 'publish';
+        render();
+        addLog('PUBLISH ABORTED: Missing GitHub Token', 'err');
+        showToast('أدخل GitHub Token في قسم النشر أولاً');
+        return;
+      }
+
+      currentSection = 'publish';
+      publishLogs = ALL_FILES.map(f => ({ file: f, status: 'جاري الرفع...' }));
+      addLog(`DEPLOY START -> ${owner}/${repo}@${branch} (6 files)`, 'warn');
+      render();
+
+      for (let i = 0; i < ALL_FILES.length; i++) {
+        const f = ALL_FILES[i];
+        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${f}`;
+        try {
+          let sha = undefined;
+          const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+            headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+          });
+          if (getRes.ok) {
+            const existing = await getRes.json();
+            sha = existing.sha;
+          }
+
+          const body = {
+            message: `Update ${f} from NAHJ-OPS v3`,
+            content: utf8ToBase64(JSON.stringify(buildPayload(f), null, 2)),
+            branch
+          };
+          if (sha) body.sha = sha;
+
+          const putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
+
+          if (putRes.ok) {
+            publishLogs[i].status = 'تم النشر بنجاح';
+            addLog(`PUT ${f} -> 200 OK`, 'ok');
+          } else {
+            const err = await putRes.json().catch(() => ({}));
+            publishLogs[i].status = `خطأ (${putRes.status}): ${err.message || 'تحقق من الـ Token'}`;
+            addLog(`PUT ${f} -> HTTP ${putRes.status}`, 'err');
+          }
+        } catch (e) {
+          publishLogs[i].status = 'تعذر الاتصال بـ GitHub';
+          addLog(`PUT ${f} -> NETWORK ERR`, 'err');
+        }
+        render();
+      }
+      showToast('انتهت عملية نشر الملفات الـ 6 — راجع الحالة');
+    }
+
+    /* ================= SECTION RENDERERS ================= */
+
+    function renderCovenantsSection() {
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="page-title">عهود الطاعة (covenants.json)</h1>
+            <p class="page-sub">أضف عهوداً نبوية موثقة جديدة لتظهر فوراً في تبويب «عهود» بالتطبيق بدون تحديث المتجر</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="inspectCovenantsBtn"><i data-lucide="code-2" width="15" height="15" stroke-width="1.8"></i>معاينة JSON</button>
+            <button type="button" class="btn btn-sm" id="dlCovenantsBtn"><i data-lucide="download" width="15" height="15" stroke-width="1.8"></i>تحميل covenants.json</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><i data-lucide="plus-circle" width="16" height="16" stroke-width="1.8" style="color:var(--primary);"></i>إنشاء عهد جديد</span>
+            <span class="badge badge-gold">مطابق 100% لكود Flutter</span>
+          </div>
+
+          <div class="covenant-preview" id="covLivePreview">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="badge badge-gold" id="pvReward">الأجر الموعود سيظهر هنا</span>
+              <span class="badge" id="pvType">تحقّق يومي بسيط</span>
+            </div>
+            <div style="font-size:16px;font-weight:700;margin-top:8px;" id="pvTitle">عنوان العهد الجديد</div>
+            <div class="hadith-text" id="pvHadith">نص الحديث النبوي الموثق سيظهر هنا بخط المصحف...</div>
+            <div style="font-size:11.5px;color:var(--text-sec);" id="pvSource">المصدر والتخريج</div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>شارة الأجر الموعود (تظهر من بره على الكارت)</label>
+              <input class="input" id="covReward" placeholder="مثال: صدقة عن كل مفصل في جسدك">
+            </div>
+            <div class="field">
+              <label>عنوان العهد</label>
+              <input class="input" id="covTitle" placeholder="مثال: ركعتا الضحى يومياً">
+            </div>
+            <div class="field full-col">
+              <label>نص الحديث النبوي الصحيح (من مصدر موثق فقط)</label>
+              <textarea class="textarea" id="covHadith" placeholder="اكتب نص الحديث الصحيح هنا..."></textarea>
+            </div>
+            <div class="field">
+              <label>المصدر والتخريج</label>
+              <input class="input" id="covSource" placeholder="مثال: رواه مسلم (720)">
+            </div>
+            <div class="field">
+              <label>نوع المتابعة داخل التطبيق (trackerType)</label>
+              <select class="select" id="covTracker">
+                ${Object.entries(TRACKER_LABELS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>الهدف اليومي (targetCount — مثل 1 أو 100 للذكر)</label>
+              <input type="number" min="1" max="1000" class="input" id="covTarget" value="1">
+            </div>
+            <div class="field">
+              <label>مدة العهد بالأيام (0 = مستمر يومياً، أو 30 / 40)</label>
+              <input type="number" min="0" max="365" class="input" id="covDays" value="30">
+            </div>
+            <div class="field">
+              <label>أيقونة العهد (lucide_icons_flutter)</label>
+              <select class="select" id="covIcon">
+                ${ICON_OPTIONS.map(ic => `<option value="${ic.value}">${ic.label}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>الترتيب في القائمة (order)</label>
+              <input type="number" min="1" class="input" id="covOrder" value="${10 + appData.covenants.length}">
+            </div>
+            <div class="field full-col">
+              <label>ماذا ستفعل؟ (اكتب كل خطوة في سطر مستقل)</label>
+              <textarea class="textarea" id="covSteps" placeholder="خطوة 1: ...&#10;خطوة 2: ..."></textarea>
+            </div>
+            <div class="field full-col">
+              <label>كيف سيساعدك نَهج؟ (اكتب كل نقطة في سطر مستقل)</label>
+              <textarea class="textarea" id="covHelps" placeholder="متابعة يومية سريعة داخل التطبيق&#10;توثيق أيام التزامك في السجل"></textarea>
+            </div>
+            <div class="field full-col">
+              <label class="checkbox-row">
+                <input type="checkbox" id="covActive" checked>
+                <span>مفعّل فوراً (active: true — يظهر للمستخدمين بعد النشر)</span>
+              </label>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="addCovenantBtn">
+              <i data-lucide="plus" width="16" height="16" stroke-width="1.8"></i>إضافة العهد للقائمة
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">العهود المضافة في اللوحة (${appData.covenants.length})</span>
+            <span class="badge badge-muted">تُدمج مع الـ 5 عهود الأساسية الأوفلاين</span>
+          </div>
+          <div class="item-list">
+            ${appData.covenants.length === 0 ? '<div class="item-row"><span class="item-desc">لا توجد عهود سحابية مضافة بعد.</span></div>' : appData.covenants.map((c, idx) => `
+              <div class="item-row">
+                <div style="flex:1;">
+                  <div class="item-meta">
+                    <span class="badge badge-gold">${esc(c.rewardBadge)}</span>
+                    <span class="badge ${c.active !== false ? '' : 'badge-danger'}">${c.active !== false ? 'نشط' : 'موقوف'}</span>
+                    <span class="badge badge-muted">${esc(TRACKER_LABELS[c.trackerType] || c.trackerType)}</span>
+                    <span class="badge badge-muted" dir="ltr">${esc(c.id)}</span>
+                  </div>
+                  <div class="item-title">${esc(c.title)}</div>
+                  <div class="item-desc">${esc(c.hadith)}</div>
+                  <div class="item-desc" style="color:var(--primary);">${esc(c.source)} • المدة: ${c.durationDays > 0 ? c.durationDays + ' يوماً' : 'مستمر'} • الهدف: ${c.targetCount}</div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-sm" data-toggle-cov="${idx}">${c.active !== false ? 'إيقاف' : 'تفعيل'}</button>
+                  <button type="button" class="btn btn-sm btn-danger" data-del-cov="${idx}">حذف</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEventsSection() {
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="page-title">الفعاليات والبانرات (events.json)</h1>
+            <p class="page-sub">أضف صور الفعاليات وفصول المانهوا وروابط الجمعيات الرسمية</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="inspectEventsBtn"><i data-lucide="code-2" width="15" height="15" stroke-width="1.8"></i>معاينة JSON</button>
+            <button type="button" class="btn btn-sm" id="dlEventsBtn"><i data-lucide="download" width="15" height="15" stroke-width="1.8"></i>تحميل events.json</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">إضافة فعالية جديدة</span></div>
+          <div class="form-grid">
+            <div class="field">
+              <label>عنوان الفعالية</label>
+              <input class="input" id="evTitle" placeholder="مثال: قصة موسى عليه السلام — الفصل 01">
+            </div>
+            <div class="field">
+              <label>النوع</label>
+              <select class="select" id="evType">
+                <option value="event">فعالية / مانهوا (event)</option>
+                <option value="offer">عرض / إعلان (offer)</option>
+                <option value="donation">تبرع لموقع جمعية رسمي (donation)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>رابط صورة البانر (WebP نسبة 2.4:1)</label>
+              <input class="input" id="evImage" dir="ltr" placeholder="https://belal-190.github.io/nahj-hub/images/banner.webp">
+            </div>
+            <div class="field">
+              <label>رابط الصفحة عند الضغط (HTTPS فقط)</label>
+              <input class="input" id="evUrl" dir="ltr" placeholder="https://belal-190.github.io/nahj-hub/manhwa-sea.html">
+            </div>
+            <div class="field">
+              <label>تاريخ البداية</label>
+              <input type="date" class="input" id="evStart" value="2026-12-01">
+            </div>
+            <div class="field">
+              <label>تاريخ النهاية</label>
+              <input type="date" class="input" id="evEnd" value="2027-03-30">
+            </div>
+            <div class="field full-col">
+              <label class="checkbox-row">
+                <input type="checkbox" id="evSponsored">
+                <span>عنصر مموّل / إعلان (يُظهر وسم «إعلان» بوضوح على البطاقة)</span>
+              </label>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="addEventBtn"><i data-lucide="plus" width="16" height="16" stroke-width="1.8"></i>إضافة الفعالية</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">الفعاليات الحالية (${appData.events.length})</span></div>
+          <div class="item-list">
+            ${appData.events.length === 0 ? '<div class="item-row"><span class="item-desc">لا توجد فعاليات بعد.</span></div>' : appData.events.map((ev, idx) => `
+              <div class="item-row">
+                <div>
+                  <div class="item-meta">
+                    <span class="badge">${ev.type === 'donation' ? 'تبرع رسمي' : ev.type === 'offer' ? 'عرض' : 'فعالية'}</span>
+                    ${ev.sponsored ? '<span class="badge badge-gold">إعلان</span>' : ''}
+                    <span class="badge badge-muted" dir="ltr">${esc((ev.startsAt || '').slice(0,10))} → ${esc((ev.endsAt || '').slice(0,10))}</span>
+                  </div>
+                  <div class="item-title">${esc(ev.title)}</div>
+                  <div class="item-desc" dir="ltr" style="text-align:right;">${esc(ev.url)}</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-danger" data-del-event="${idx}">حذف</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStoriesSection() {
+      const catNames = { hadith: 'حديث', dua: 'دعاء', quran: 'قرآن', adhkar: 'أذكار' };
+      const list = appData.stories[activeStoryCat] || [];
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="page-title">الحالات اليومية الـ 4 (stories.json)</h1>
+            <p class="page-sub">أضف محتوى موثقاً يظهر في دوائر الشاشة الرئيسية ويتحدث تلقائياً</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="inspectStoriesBtn"><i data-lucide="code-2" width="15" height="15" stroke-width="1.8"></i>معاينة JSON</button>
+            <button type="button" class="btn btn-sm" id="dlStoriesBtn"><i data-lucide="download" width="15" height="15" stroke-width="1.8"></i>تحميل stories.json</button>
+          </div>
+        </div>
+
+        <div class="segmented">
+          ${Object.entries(catNames).map(([k, label]) => `
+            <button type="button" class="seg-pill ${activeStoryCat === k ? 'active' : ''}" data-story-cat="${k}">
+              ${label} (${(appData.stories[k] || []).length})
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">إضافة حالة جديدة في «${catNames[activeStoryCat]}»</span></div>
+          <div class="form-grid">
+            <div class="field full-col">
+              <label>النص الموثق</label>
+              <textarea class="textarea" id="stText" placeholder="اكتب النص الموثق هنا..."></textarea>
+            </div>
+            <div class="field full-col">
+              <label>المصدر أو المرجع</label>
+              <input class="input" id="stSource" placeholder="مثال: صحيح البخاري / حصن المسلم / سورة البقرة">
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="addStoryBtn"><i data-lucide="plus" width="16" height="16" stroke-width="1.8"></i>إضافة للحالات</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">عناصر «${catNames[activeStoryCat]}» (${list.length})</span></div>
+          <div class="item-list">
+            ${list.length === 0 ? '<div class="item-row"><span class="item-desc">لا توجد حالات في هذا القسم بعد.</span></div>' : list.map((it, idx) => `
+              <div class="item-row">
+                <div>
+                  <div class="hadith-text" style="font-size:17px;margin:0;">${esc(it.text)}</div>
+                  <div class="item-desc">${esc(it.source || 'بدون مصدر محدد')}</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-danger" data-del-story="${idx}">حذف</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRamadanSection() {
+      const cfg = appData.ramadanConfig;
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="page-title">الهلال ومواسم السنة (ramadan_config.json)</h1>
+            <p class="page-sub">عدّل تاريخ أي موسم فور إعلان دار الإفتاء ليتحدث العدّاد عند جميع المستخدمين</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="inspectRamadanBtn"><i data-lucide="code-2" width="15" height="15" stroke-width="1.8"></i>معاينة JSON</button>
+            <button type="button" class="btn btn-sm" id="dlRamadanBtn"><i data-lucide="download" width="15" height="15" stroke-width="1.8"></i>تحميل ramadan_config.json</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">ضبط رؤية الهلال وتواريخ المواسم</span></div>
+          <div class="form-grid" style="margin-bottom:14px;">
+            <div class="field full-col">
+              <label>العدّاد الظاهر للمستخدمين في الشاشة الرئيسية</label>
+              <select class="select" id="activeTargetSel">
+                <option value="auto" ${(cfg.activeTarget || 'auto') === 'auto' ? 'selected' : ''}>تلقائي — الأقرب من (رمضان ← عيد الفطر ← عيد الأضحى)</option>
+                ${cfg.milestones.map(m => `<option value="${esc(m.key)}" ${cfg.activeTarget === m.key ? 'selected' : ''}>تثبيت يدوي: المتبقي على ${esc(m.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>تصحيح التاريخ الهجري العام (بالأيام)</label>
+              <select class="select" id="hijriOffsetSel">
+                ${[-2, -1, 0, 1, 2].map(v => `<option value="${v}" ${Number(cfg.hijriOffsetDays) === v ? 'selected' : ''}>${v > 0 ? '+' + v : v} يوم</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>ملاحظة التحديث</label>
+              <input class="input" id="ramadanNote" value="${esc(cfg.note || '')}">
+            </div>
+          </div>
+
+          <div class="item-list">
+            ${cfg.milestones.map((m, i) => `
+              <div class="item-row" style="align-items:center;">
+                <div>
+                  <div class="item-title">${esc(m.name)}</div>
+                  <div class="item-desc" dir="ltr" style="text-align:right;font-family:var(--mono);">${esc(m.key)}</div>
+                </div>
+                <input type="date" class="input" style="max-width:185px;" data-milestone-date="${i}" value="${esc(m.date)}">
+              </div>
+            `).join('')}
+          </div>
+          <div class="btn-row" style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="saveRamadanBtn"><i data-lucide="check" width="16" height="16" stroke-width="1.8"></i>حفظ التواريخ</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuizSection() {
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="page-title">بنك الأسئلة الدينية (quiz.json)</h1>
+            <p class="page-sub">أضف أسئلة دينية موثقة لتتزامن مع التطبيق وتظهر بعشوائية بدون تكرار</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="inspectQuizBtn"><i data-lucide="code-2" width="15" height="15" stroke-width="1.8"></i>معاينة JSON</button>
+            <button type="button" class="btn btn-sm" id="dlQuizBtn"><i data-lucide="download" width="15" height="15" stroke-width="1.8"></i>تحميل quiz.json</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">إضافة سؤال جديد</span></div>
+          <div class="form-grid">
+            <div class="field full-col">
+              <label>نص السؤال</label>
+              <input class="input" id="qzQ" placeholder="مثال: ما أطول سورة في القرآن الكريم؟">
+            </div>
+            <div class="field">
+              <label>الاختيار الأول (1)</label>
+              <input class="input" id="qzC0" placeholder="الإجابة الأولى">
+            </div>
+            <div class="field">
+              <label>الاختيار الثاني (2)</label>
+              <input class="input" id="qzC1" placeholder="الإجابة الثانية">
+            </div>
+            <div class="field">
+              <label>الاختيار الثالث (3)</label>
+              <input class="input" id="qzC2" placeholder="الإجابة الثالثة">
+            </div>
+            <div class="field">
+              <label>الإجابة الصحيحة</label>
+              <select class="select" id="qzCorrect">
+                <option value="0">الاختيار الأول (1)</option>
+                <option value="1">الاختيار الثاني (2)</option>
+                <option value="2">الاختيار الثالث (3)</option>
+              </select>
+            </div>
+            <div class="field full-col">
+              <label>الدليل / المصدر الموثق</label>
+              <input class="input" id="qzSource" placeholder="مثال: سورة البقرة — الآية 286">
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="addQuizBtn"><i data-lucide="plus" width="16" height="16" stroke-width="1.8"></i>إضافة السؤال</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">الأسئلة المضافة (${appData.quiz.length})</span></div>
+          <div class="item-list">
+            ${appData.quiz.map((q, idx) => `
+              <div class="item-row">
+                <div>
+                  <div class="item-title">${esc(q.question)}</div>
+                  <div class="item-desc">الصحيح: <strong style="color:var(--primary);">${esc(q.choices[q.correctIndex])}</strong> • المصدر: ${esc(q.source)}</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-danger" data-del-quiz="${idx}">حذف</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNotificationsSection() {
+      const n = appData.notifications;
+      const sample = n.messages[0] || { title: 'نَهج — تذكير', body: 'صلِّ على النبي محمد ﷺ' };
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="page-title">الإشعارات الدورية المجدولة (notifications.json)</h1>
+            <p class="page-sub">حدّد رسائل الذكر وتكرارها — يسحبها التطبيق ويجدولها محلياً</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="inspectNotifsBtn"><i data-lucide="code-2" width="15" height="15" stroke-width="1.8"></i>معاينة JSON</button>
+            <button type="button" class="btn btn-sm" id="dlNotifsBtn"><i data-lucide="download" width="15" height="15" stroke-width="1.8"></i>تحميل notifications.json</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">معاينة الإشعار وإعدادات التكرار</span></div>
+          <div class="notif-preview">
+            <div class="notif-icon">نَهج</div>
+            <div>
+              <div style="font-size:13.5px;font-weight:700;">${esc(sample.title)}</div>
+              <div style="font-size:12.5px;color:var(--text-sec);margin-top:2px;">${esc(sample.body)}</div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>التكرار الافتراضي</label>
+              <select class="select" id="notifInterval">
+                <option value="20" ${n.defaultIntervalMinutes === 20 ? 'selected' : ''}>كل 20 دقيقة</option>
+                <option value="30" ${n.defaultIntervalMinutes === 30 ? 'selected' : ''}>كل 30 دقيقة</option>
+                <option value="60" ${n.defaultIntervalMinutes === 60 ? 'selected' : ''}>كل ساعة</option>
+                <option value="120" ${n.defaultIntervalMinutes === 120 ? 'selected' : ''}>كل ساعتين (موصى به)</option>
+                <option value="180" ${n.defaultIntervalMinutes === 180 ? 'selected' : ''}>كل 3 ساعات</option>
+                <option value="1440" ${n.defaultIntervalMinutes === 1440 ? 'selected' : ''}>مرة يومياً</option>
+              </select>
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end;">
+              <label class="checkbox-row" style="margin-bottom:8px;">
+                <input type="checkbox" id="notifEnabled" ${n.enabledByDefault ? 'checked' : ''}>
+                <span>مفعّل افتراضياً للمستخدمين الجدد</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">إضافة رسالة إشعار جديدة</span></div>
+          <div class="form-grid">
+            <div class="field">
+              <label>عنوان الإشعار</label>
+              <input class="input" id="ntTitle" value="نَهج — تذكير بالذكر">
+            </div>
+            <div class="field">
+              <label>نص الرسالة</label>
+              <input class="input" id="ntBody" placeholder="مثال: اللهم صلِّ وسلِّم على نبينا محمد">
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="addNotifBtn"><i data-lucide="plus" width="16" height="16" stroke-width="1.8"></i>إضافة الرسالة</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">الرسائل المجدولة (${n.messages.length})</span></div>
+          <div class="item-list">
+            ${n.messages.map((m, idx) => `
+              <div class="item-row">
+                <div>
+                  <div class="item-title">${esc(m.title)}</div>
+                  <div class="item-desc">${esc(m.body)}</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-danger" data-del-notif="${idx}">حذف</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPublishSection() {
+      const baseUrl = ghConfig.owner && ghConfig.repo
+        ? `https://${ghConfig.owner}.github.io/${ghConfig.repo}/`
+        : 'https://belal-190.github.io/nahj-hub/';
+
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="page-title">محطة النشر والربط مع GitHub Pages</h1>
+            <p class="page-sub">انشر ملفات التطبيق الستة (بما فيها covenants.json) بضغطة واحدة أو اسحب النسخة الحية</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">إعدادات الاتصال المباشر (GitHub REST API)</span></div>
+          <div class="form-grid">
+            <div class="field">
+              <label>اسم حسابك على GitHub (Owner)</label>
+              <input class="input" id="ghOwner" dir="ltr" value="${esc(ghConfig.owner)}" placeholder="belal-190">
+            </div>
+            <div class="field">
+              <label>اسم المستودع (Repository)</label>
+              <input class="input" id="ghRepo" dir="ltr" value="${esc(ghConfig.repo)}" placeholder="nahj-hub">
+            </div>
+            <div class="field">
+              <label>الفرع (Branch)</label>
+              <input class="input" id="ghBranch" dir="ltr" value="${esc(ghConfig.branch)}" placeholder="main">
+            </div>
+            <div class="field">
+              <label>GitHub Personal Access Token (محفوظ محلياً فقط)</label>
+              <input type="password" class="input" id="ghToken" dir="ltr" value="${esc(ghConfig.token)}" placeholder="github_pat_...">
+            </div>
+          </div>
+
+          <div style="margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;color:var(--text-sec);">
+            رابط الـ Hub النشط:
+            <strong dir="ltr" style="color:var(--primary);font-family:var(--mono);display:inline-block;margin-right:6px;">${esc(baseUrl)}</strong>
+          </div>
+
+          <div class="btn-row" style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="publishAllBtn"><i data-lucide="upload-cloud" width="16" height="16" stroke-width="1.8"></i>نشر الـ 6 ملفات على GitHub الآن</button>
+            <button type="button" class="btn btn-gold" id="pullAllBtn"><i data-lucide="cloud-download" width="16" height="16" stroke-width="1.8"></i>سحب الملفات الحية من GitHub</button>
+            <button type="button" class="btn" id="copyBaseUrlBtn"><i data-lucide="copy" width="16" height="16" stroke-width="1.8"></i>نسخ الرابط</button>
+          </div>
+
+          ${publishLogs.length ? `
+            <div class="status-log">
+              ${publishLogs.map(l => `
+                <div class="status-line">
+                  <strong dir="ltr" style="font-family:var(--mono);">${esc(l.file)}</strong>
+                  <span>${esc(l.status)}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">تحميل أو معاينة الملفات الستة يدوياً</span></div>
+          <div class="btn-row">
+            ${ALL_FILES.map(f => `
+              <button type="button" class="btn btn-sm" data-dl-file="${f}"><i data-lucide="download" width="14" height="14" stroke-width="1.8"></i>${f}</button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      document.body.setAttribute('data-theme', currentTheme);
+      const themeBtn = document.getElementById('themeToggleBtn');
+      if (themeBtn) {
+        themeBtn.innerHTML = `<i data-lucide="${currentTheme === 'dark' ? 'sun' : 'moon'}" width="17" height="17" stroke-width="1.8"></i>`;
+      }
+
+      document.querySelectorAll('.nav-tile').forEach(el => {
+        el.classList.toggle('active', el.dataset.section === currentSection);
+      });
+
+      const main = document.getElementById('mainArea');
+      if (currentSection === 'covenants') main.innerHTML = renderCovenantsSection();
+      else if (currentSection === 'events') main.innerHTML = renderEventsSection();
+      else if (currentSection === 'stories') main.innerHTML = renderStoriesSection();
+      else if (currentSection === 'ramadan') main.innerHTML = renderRamadanSection();
+      else if (currentSection === 'quiz') main.innerHTML = renderQuizSection();
+      else if (currentSection === 'notifications') main.innerHTML = renderNotificationsSection();
+      else main.innerHTML = renderPublishSection();
+
+      updateBadges();
+      renderTerminal();
+      bindEvents();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function bindEvents() {
+      const bind = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+
+      // Covenants
+      bind('dlCovenantsBtn', 'click', () => downloadJson('covenants.json'));
+      bind('inspectCovenantsBtn', 'click', () => openJsonModal('covenants.json'));
+      const syncCovPreview = () => {
+        const rw = document.getElementById('covReward')?.value.trim() || 'الأجر الموعود سيظهر هنا';
+        const tt = document.getElementById('covTitle')?.value.trim() || 'عنوان العهد الجديد';
+        const hd = document.getElementById('covHadith')?.value.trim() || 'نص الحديث النبوي الموثق سيظهر هنا بخط المصحف...';
+        const sr = document.getElementById('covSource')?.value.trim() || 'المصدر والتخريج';
+        const tr = document.getElementById('covTracker')?.value || 'daily_check';
+        const pvR = document.getElementById('pvReward');
+        if (pvR) pvR.textContent = rw;
+        const pvT = document.getElementById('pvTitle');
+        if (pvT) pvT.textContent = tt;
+        const pvH = document.getElementById('pvHadith');
+        if (pvH) pvH.textContent = hd;
+        const pvS = document.getElementById('pvSource');
+        if (pvS) pvS.textContent = sr;
+        const pvTy = document.getElementById('pvType');
+        if (pvTy) pvTy.textContent = TRACKER_LABELS[tr] || tr;
+      };
+      ['covReward', 'covTitle', 'covHadith', 'covSource', 'covTracker'].forEach(id => bind(id, 'input', syncCovPreview));
+
+      bind('addCovenantBtn', 'click', () => {
+        const rewardBadge = document.getElementById('covReward').value.trim();
+        const title = document.getElementById('covTitle').value.trim();
+        const hadith = document.getElementById('covHadith').value.trim();
+        const source = document.getElementById('covSource').value.trim();
+        if (!rewardBadge || !title || !hadith || !source) {
+          return showToast('أكمل الأجر والعنوان ونص الحديث والمصدر أولاً');
+        }
+        const steps = document.getElementById('covSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
+        const helps = document.getElementById('covHelps').value.split('\n').map(s => s.trim()).filter(Boolean);
+        const id = 'covenant_custom_' + String(Date.now()).slice(-5);
+        appData.covenants.push({
+          id,
+          active: document.getElementById('covActive').checked,
+          order: Number(document.getElementById('covOrder').value) || (10 + appData.covenants.length),
+          rewardBadge,
+          title,
+          hadith,
+          source,
+          whatYouWillDo: steps.length ? steps : ['الالتزام اليومي بهذا العمل الصالح بإخلاص لله تعالى'],
+          howNahjHelps: helps.length ? helps : ['متابعة يومية سريعة داخل تطبيق نَهج وحفظ سجل إنجازك'],
+          trackerType: document.getElementById('covTracker').value,
+          targetCount: Number(document.getElementById('covTarget').value) || 1,
+          durationDays: Number(document.getElementById('covDays').value) || 0,
+          icon: document.getElementById('covIcon').value || 'shieldCheck'
+        });
+        saveAll();
+        addLog(`ADD COVENANT ${id} -> OK`, 'ok');
+        render();
+        showToast('تمت إضافة العهد بنجاح — جاهز للنشر');
+      });
+
+      document.querySelectorAll('[data-toggle-cov]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.toggleCov);
+          appData.covenants[i].active = appData.covenants[i].active === false;
+          saveAll();
+          addLog(`TOGGLE ${appData.covenants[i].id} -> ${appData.covenants[i].active}`, 'warn');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-del-cov]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.delCov);
+          const id = appData.covenants[i].id;
+          askConfirm('هل تريد حذف هذا العهد من covenants.json؟', () => {
+            appData.covenants.splice(i, 1);
+            saveAll();
+            addLog(`DELETE ${id}`, 'warn');
+            render();
+            showToast('تم حذف العهد');
+          });
+        });
+      });
+
+      // Events
+      bind('dlEventsBtn', 'click', () => downloadJson('events.json'));
+      bind('inspectEventsBtn', 'click', () => openJsonModal('events.json'));
+      bind('addEventBtn', 'click', () => {
+        const title = document.getElementById('evTitle').value.trim();
+        const url = document.getElementById('evUrl').value.trim();
+        if (!title || !url) return showToast('أدخل عنوان الفعالية والرابط أولاً');
+        const id = 'evt-' + String(Date.now()).slice(-4);
+        appData.events.push({
+          id,
+          type: document.getElementById('evType').value,
+          title,
+          image: document.getElementById('evImage').value.trim(),
+          startsAt: (document.getElementById('evStart').value || '2026-12-01') + 'T00:00:00Z',
+          endsAt: (document.getElementById('evEnd').value || '2027-03-30') + 'T23:59:59Z',
+          order: appData.events.length + 1,
+          url,
+          sponsored: document.getElementById('evSponsored').checked
+        });
+        saveAll();
+        addLog(`ADD EVENT ${id} -> OK`, 'ok');
+        render();
+        showToast('تمت إضافة الفعالية');
+      });
+      document.querySelectorAll('[data-del-event]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.delEvent);
+          askConfirm('هل تريد حذف هذه الفعالية؟', () => {
+            appData.events.splice(i, 1); saveAll(); addLog('DELETE EVENT', 'warn'); render(); showToast('تم الحذف');
+          });
+        });
+      });
+
+      // Stories
+      bind('dlStoriesBtn', 'click', () => downloadJson('stories.json'));
+      bind('inspectStoriesBtn', 'click', () => openJsonModal('stories.json'));
+      document.querySelectorAll('[data-story-cat]').forEach(btn => {
+        btn.addEventListener('click', () => { activeStoryCat = btn.dataset.storyCat; render(); });
+      });
+      bind('addStoryBtn', 'click', () => {
+        const text = document.getElementById('stText').value.trim();
+        if (!text) return showToast('اكتب النص الموثق أولاً');
+        appData.stories[activeStoryCat].unshift({
+          id: activeStoryCat[0] + '-' + Date.now(),
+          text,
+          source: document.getElementById('stSource').value.trim()
+        });
+        appData.stories.version = (appData.stories.version || 1) + 1;
+        saveAll(); addLog(`ADD STORY (${activeStoryCat}) -> OK`, 'ok'); render(); showToast('تمت إضافة الحالة');
+      });
+      document.querySelectorAll('[data-del-story]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.delStory);
+          askConfirm('هل تريد حذف هذه الحالة؟', () => {
+            appData.stories[activeStoryCat].splice(i, 1); saveAll(); addLog('DELETE STORY', 'warn'); render(); showToast('تم الحذف');
+          });
+        });
+      });
+
+      // Ramadan
+      bind('dlRamadanBtn', 'click', () => downloadJson('ramadan_config.json'));
+      bind('inspectRamadanBtn', 'click', () => openJsonModal('ramadan_config.json'));
+      bind('saveRamadanBtn', 'click', () => {
+        appData.ramadanConfig.activeTarget = document.getElementById('activeTargetSel').value;
+        appData.ramadanConfig.hijriOffsetDays = Number(document.getElementById('hijriOffsetSel').value);
+        appData.ramadanConfig.note = document.getElementById('ramadanNote').value.trim();
+        document.querySelectorAll('[data-milestone-date]').forEach(inp => {
+          const idx = Number(inp.dataset.milestoneDate);
+          appData.ramadanConfig.milestones[idx].date = inp.value;
+        });
+        saveAll(); addLog('SAVE ramadan_config.json -> OK', 'ok'); showToast('تم حفظ تواريخ الهلال والمواسم');
+      });
+
+      // Quiz
+      bind('dlQuizBtn', 'click', () => downloadJson('quiz.json'));
+      bind('inspectQuizBtn', 'click', () => openJsonModal('quiz.json'));
+      bind('addQuizBtn', 'click', () => {
+        const q = document.getElementById('qzQ').value.trim();
+        const c0 = document.getElementById('qzC0').value.trim();
+        const c1 = document.getElementById('qzC1').value.trim();
+        const c2 = document.getElementById('qzC2').value.trim();
+        if (!q || !c0 || !c1 || !c2) return showToast('أكمل السؤال والاختيارات الثلاثة');
+        appData.quiz.unshift({
+          id: 'qz-' + Date.now(),
+          question: q,
+          choices: [c0, c1, c2],
+          correctIndex: Number(document.getElementById('qzCorrect').value),
+          source: document.getElementById('qzSource').value.trim() || 'مصدر موثق'
+        });
+        saveAll(); addLog('ADD QUIZ QUESTION -> OK', 'ok'); render(); showToast('تمت إضافة السؤال');
+      });
+      document.querySelectorAll('[data-del-quiz]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.delQuiz);
+          askConfirm('هل تريد حذف هذا السؤال؟', () => {
+            appData.quiz.splice(i, 1); saveAll(); addLog('DELETE QUIZ', 'warn'); render(); showToast('تم الحذف');
+          });
+        });
+      });
+
+      // Notifications
+      bind('dlNotifsBtn', 'click', () => downloadJson('notifications.json'));
+      bind('inspectNotifsBtn', 'click', () => openJsonModal('notifications.json'));
+      bind('notifInterval', 'change', e => {
+        appData.notifications.defaultIntervalMinutes = Number(e.target.value);
+        appData.notifications.version = (appData.notifications.version || 1) + 1;
+        saveAll(); addLog(`NOTIF INTERVAL -> ${e.target.value}m`, 'ok'); showToast('تم تحديث التكرار الافتراضي');
+      });
+      bind('notifEnabled', 'change', e => {
+        appData.notifications.enabledByDefault = e.target.checked;
+        saveAll();
+      });
+      bind('addNotifBtn', 'click', () => {
+        const title = document.getElementById('ntTitle').value.trim();
+        const body = document.getElementById('ntBody').value.trim();
+        if (!body) return showToast('اكتب نص الرسالة أولاً');
+        appData.notifications.messages.unshift({ id: 'n-' + Date.now(), title: title || 'نَهج', body });
+        appData.notifications.version = (appData.notifications.version || 1) + 1;
+        saveAll(); addLog('ADD NOTIF MESSAGE -> OK', 'ok'); render(); showToast('تمت إضافة رسالة الإشعار');
+      });
+      document.querySelectorAll('[data-del-notif]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.delNotif);
+          askConfirm('هل تريد حذف هذه الرسالة؟', () => {
+            appData.notifications.messages.splice(i, 1); saveAll(); addLog('DELETE NOTIF', 'warn'); render(); showToast('تم الحذف');
+          });
+        });
+      });
+
+      // Publish
+      const syncGh = () => {
+        ghConfig.owner = document.getElementById('ghOwner').value.trim();
+        ghConfig.repo = document.getElementById('ghRepo').value.trim();
+        ghConfig.branch = document.getElementById('ghBranch').value.trim();
+        ghConfig.token = document.getElementById('ghToken').value.trim();
+        saveAll();
+      };
+      ['ghOwner', 'ghRepo', 'ghBranch', 'ghToken'].forEach(id => bind(id, 'input', syncGh));
+      bind('publishAllBtn', 'click', () => { syncGh(); publishAllToGitHub(); });
+      bind('pullAllBtn', 'click', () => { syncGh(); pullAllFromGitHub(); });
+      bind('copyBaseUrlBtn', 'click', () => {
+        syncGh();
+        const u = `https://${ghConfig.owner || 'belal-190'}.github.io/${ghConfig.repo || 'nahj-hub'}/`;
+        copyText(u);
+      });
+      document.querySelectorAll('[data-dl-file]').forEach(btn => {
+        btn.addEventListener('click', () => downloadJson(btn.dataset.dlFile));
+      });
+    }
+
+    // Global Listeners
+    document.querySelectorAll('.nav-tile').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentSection = btn.dataset.section;
+        addLog(`NAV -> ${currentSection.toUpperCase()}`, 'ok');
+        render();
+      });
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      render();
+    });
+
+    document.getElementById('salawatBtn').addEventListener('click', () => {
+      salawatCount++;
+      saveAll();
+      addLog(`SALAWAT++ [${salawatCount}] ﷺ`, 'ok');
+    });
+
+    document.getElementById('quickPullBtn').addEventListener('click', () => pullAllFromGitHub());
+    document.getElementById('quickPublishBtn').addEventListener('click', () => publishAllToGitHub());
+
+    document.getElementById('cancelConfirmBtn').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.remove('open');
+      pendingConfirmFn = null;
+    });
+
+    document.getElementById('okConfirmBtn').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.remove('open');
+      if (pendingConfirmFn) pendingConfirmFn();
+      pendingConfirmFn = null;
+    });
+
+    document.getElementById('closeJsonModalBtn').addEventListener('click', () => {
+      document.getElementById('jsonModal').classList.remove('open');
+    });
+
+    document.getElementById('copyJsonModalBtn').addEventListener('click', () => {
+      copyText(document.getElementById('jsonModalBody').textContent);
+    });
+
+    // Live Clock & Rotating Dhikr Ticker
+    function tickClock() {
+      const now = new Date();
+      const clockEl = document.getElementById('liveClock');
+      const dateEl = document.getElementById('liveDate');
+      if (clockEl) clockEl.textContent = now.toTimeString().slice(0, 8);
+      if (dateEl) {
+        try {
+          dateEl.textContent = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        } catch (_) {
+          dateEl.textContent = now.toISOString().slice(0, 10);
+        }
+      }
+    }
+
+    function rotateDhikr() {
+      dhikrIndex = (dhikrIndex + 1) % ROTATING_DHIKR.length;
+      const el = document.getElementById('topDhikrTicker');
+      if (el) {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.textContent = ROTATING_DHIKR[dhikrIndex];
+        el.style.animation = 'fadeSlide 0.4s ease';
+      }
+    }
+
+    addLog('NAHJ-OPS v3.0 INITIALIZED', 'ok');
+    addLog('SCHEMA LOCKED: 6 HUB FEEDS READY', 'ok');
+    addLog('NEW MODULE: covenants.json ACTIVE', 'warn');
+
+    tickClock();
+    setInterval(tickClock, 1000);
+    setInterval(rotateDhikr, 5500);
+    render();
+  </script>
+</body>
+</html>
