@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T14:44:21.575Z",
+  "updatedAt": "2026-12-15T15:03:34.157Z",
   "muezzins": [
     {
       "id": "muezzin_default",
@@ -13,12 +13,12 @@
       "active": true
     },
     {
-      "id": "muezzin_806253",
+      "id": "muezzin_986339",
       "name": "أذان الحرم المكي",
       "reciter": "مشاري راشد العفاسي",
       "location": "المسجد الحرام - مكة",
-      "audioUrl": "https://belal-190.github.io/nahj-hub/audio/audio/makkah_adhan.mp3",
-      "sizeKb": 2500,
+      "audioUrl": "https://belal-190.github.io/nahj-hub/audio/makkah_adhan.mp3",
+      "sizeKb": 5200,
       "isBundled": false,
       "active": true
     }
