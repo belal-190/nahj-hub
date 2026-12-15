@@ -1,4 +1,6 @@
 {
+  "showHeroPill": true,
+  "heroPillPrefix": "المتبقي على",
   "hijriOffsetDays": 0,
   "activeTarget": "auto",
   "note": "يتم التحديث فور إعلان رؤية الهلال من دار الإفتاء",
@@ -34,5 +36,5 @@
       "date": "2028-01-28"
     }
   ],
-  "updatedAt": "2026-12-03T12:28:24.504Z"
+  "updatedAt": "2026-12-15T14:43:47.001Z"
 }
